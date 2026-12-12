@@ -176,11 +176,7 @@ const subtitlesHandler = async ({ type, id, extra, config }) => {
       }
 
       // BeamUp URL detection - hardcoded for production, dynamic for local dev
-      const BEAMUP_URL =
-        "https://cdcd7719a6b3-stremio-subs-ro.baby-beamup.club";
-      const baseUrl = process.env.NODE_ENV
-        ? BEAMUP_URL
-        : config.baseUrl || "http://localhost:7000";
+      const baseUrl = config.baseUrl || "http://localhost:7000";
 
       const allSubtitles = [];
 
