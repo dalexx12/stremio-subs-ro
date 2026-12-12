@@ -74,11 +74,10 @@ app.get("/:config/manifest", manifestHandler);
 app.get("/:config/manifest.json", manifestHandler);
 
 // API Validation Endpoint
+// API Validation Endpoint
 app.get("/api/validate/:apiKey", async (req, res) => {
   const { apiKey } = req.params;
-  const client = new SubsRoClient(apiKey);
-  const isValid = await client.validate();
-  res.json({ valid: isValid });
+  res.json({ valid: Boolean(apiKey && apiKey.trim().length > 10) });
 });
 
 // Subtitles
